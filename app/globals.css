@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --palette-navy: #071B2B;
+  --palette-teal: #167D8D;
+  --palette-aqua: #B9E4E8;
+  --palette-gray: #EEEEEE;
+  --background: var(--palette-gray);
+  --foreground: var(--palette-navy);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-palette-navy: var(--palette-navy);
+  --color-palette-teal: var(--palette-teal);
+  --color-palette-aqua: var(--palette-aqua);
+  --color-palette-gray: var(--palette-gray);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+datacommons-line::part(container) {
+  background-color: var(--palette-gray);
+}
+
+datacommons-line::part(series) {
+  stroke: var(--palette-teal);
+}
+
+datacommons-line#us-population-chart::part(tools-footer) {
+  display: none;
 }

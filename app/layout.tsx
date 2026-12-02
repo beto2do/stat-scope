@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import ChartsDropdown from "@/app/components/chartsDropdown";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -23,7 +25,31 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <nav
+          className="border-b border-palette-teal bg-palette-navy"
+          aria-label="Main navigation"
+        >
+          <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-6 py-4 sm:flex-row sm:items-center sm:justify-between">
+            <Link href="/" className="text-lg font-semibold text-palette-gray">
+              Stat Scope
+            </Link>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-palette-gray">
+              <Link href="/" className="hover:text-palette-aqua hover:underline">
+                Home
+              </Link>
+              <ChartsDropdown />
+              <Link
+                href="/about"
+                className="hover:text-palette-aqua hover:underline"
+              >
+                About
+              </Link>
+            </div>
+          </div>
+        </nav>
+        {children}
+      </body>
     </html>
   );
 }
