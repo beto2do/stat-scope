@@ -10,6 +10,7 @@ declare module "react" {
         header?: string;
         place?: string;
         variables?: string;
+        colors?: string;
       };
     }
   }

@@ -14,6 +14,7 @@ export default function DataCommonsWebComponentPage() {
             header="US Population Over Time"
             place="country/USA"
             variables="Count_Person"
+            colors="var(--palette-teal)"
           ></datacommons-line>
         </div>
       </main>
